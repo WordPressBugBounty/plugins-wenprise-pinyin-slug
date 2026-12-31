@@ -1,29 +1,24 @@
 jQuery(document).ready(function($) {
+    function wprsPinyinSlugToggleFields() {
+        var selectedType = parseInt($('select[name="wprs_pinyin_slug[type]"]').val(), 10);
+        var baiduRows = $('input[name="wprs_pinyin_slug[baidu_app_id]"], input[name="wprs_pinyin_slug[baidu_api_key]"]').closest('tr');
+        var deepseekRows = $('input[name="wprs_pinyin_slug[deepseek_api_key]"]').closest('tr');
 
-    function wprs_pinyin_slug_check_select() {
-        var check_el = $('select[name="wprs_pinyin_slug[translator_api]"]').val(),
-            check_el2 = $('select[name="wprs_pinyin_slug[type]"]').val(),
-            condition_el = $(
-                'input[name="wprs_pinyin_slug[baidu_app_id]"], input[name="wprs_pinyin_slug[baidu_api_key]"]').
-                parent().
-                parent();
-
-        // 根据是否需要发票显示
-        if (parseInt(check_el) === 0 || parseInt(check_el2) !== 2) {
-            condition_el.hide();
+        if (selectedType === 2) {
+            baiduRows.show();
+            deepseekRows.hide();
+        } else if (selectedType === 3) {
+            baiduRows.hide();
+            deepseekRows.show();
         } else {
-            condition_el.show();
+            baiduRows.hide();
+            deepseekRows.hide();
         }
     }
 
-    wprs_pinyin_slug_check_select();
+    wprsPinyinSlugToggleFields();
 
-    $('select[name="wprs_pinyin_slug[translator_api]"]').change(function() {
-        wprs_pinyin_slug_check_select();
+    $('select[name="wprs_pinyin_slug[type]"]').on('change', function() {
+        wprsPinyinSlugToggleFields();
     });
-
-    $('select[name="wprs_pinyin_slug[type]"]').change(function() {
-        wprs_pinyin_slug_check_select();
-    });
-
 });

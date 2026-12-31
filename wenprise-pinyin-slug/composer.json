@@ -1,0 +1,30 @@
+{
+  "name": "wenprise/pinyin-slug",
+  "description": "Convert Chinese post, taxonomy tag, uploaded filename to pinyin in WordPress.",
+  "require": {
+    "php": ">=7.4",
+    "overtrue/pinyin": "^4.0"
+  },
+  "autoload": {
+    "psr-4": {
+      "WenprisePinyinSlug\\": "src/"
+    }
+  },
+  "license": "GPL-2.0-or-later",
+  "authors": [
+    {
+      "name": "Amos Lee",
+      "email": "iwillhappy1314@gmail.com"
+    }
+  ],
+  "minimum-stability": "stable",
+  "config": {
+    "preferred-install": {
+      "*": "dist"
+    }
+  },
+  "require-dev": {
+    "yoast/phpunit-polyfills": "^1.0",
+    "phpunit/phpunit": "^8.5 || ^9.6"
+  }
+}
